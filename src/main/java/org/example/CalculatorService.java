@@ -14,6 +14,7 @@ public class CalculatorService {
     }
 
     public void slowOperation() throws InterruptedException {
-        Thread.sleep(1000);
+
+        throw new InterruptedException();
     }
 }

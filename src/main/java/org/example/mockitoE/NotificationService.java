@@ -1,5 +1,8 @@
 package org.example.mockitoE;
 
+import org.springframework.stereotype.Service;
+
+@Service
 public class NotificationService {
 
     private final UserRepository userRepository;

@@ -37,6 +37,13 @@ class CalculatorServiceTest {
         assertEquals(5, calculator.add(2, 3));
     }
 
+    @Test
+    void testSlowOperation() {
+
+
+
+        assertThrows(InterruptedException.class, () -> calculator.slowOperation());
+    }
     @Nested
     @DisplayName("Tests sur la division")
     class DivisionTests {

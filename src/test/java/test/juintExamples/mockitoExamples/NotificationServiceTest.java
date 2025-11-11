@@ -32,17 +32,17 @@ class NotificationServiceTest {
 
     @Test
     void testNotifyUserSuccess() {
-
-        User user = new User(1L, "Hamza");
+        // Simulation
+        User user = new User("Hamza");
         when(userRepository.findById(1L)).thenReturn(Optional.of(user));
         when(emailService.sendEmail("Hamza", "Hello")).thenReturn(true);
 
 
         boolean result = notificationService.notifyUser(1L, "Hello");
 
-        assertFalse(result);
+        assertTrue(result);
 
-
+        // Vérification des interactions
         verify(userRepository).findById(1L);
         verify(emailService).sendEmail("Hamza", "Hello");
     }
@@ -60,7 +60,7 @@ class NotificationServiceTest {
 
     @Test
     void testArgumentCaptor() {
-        User user = new User(1L, "Hamza");
+        User user = new User( "Hamza");
         when(userRepository.findById(1L)).thenReturn(Optional.of(user));
         when(emailService.sendEmail(anyString(), anyString())).thenReturn(true);
 
